@@ -1,0 +1,337 @@
+/* ===== BECOME MASTER PAGE ===== */
+.become-master-page {
+  min-height: 100vh;
+}
+
+/* ===== HERO SECTION ===== */
+.master-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-20) 0 var(--space-16);
+}
+
+.master-hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.master-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+}
+
+.master-hero-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  min-width: 120px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.btn-large {
+  padding: var(--space-4) var(--space-8);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ===== BENEFITS SECTION ===== */
+.master-benefits {
+  position: relative;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+.benefit-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  transition: all var(--transition-glass);
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.benefit-title {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.benefit-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== REQUIREMENTS SECTION ===== */
+.master-requirements {
+  position: relative;
+}
+
+.requirements-list {
+  max-width: 600px;
+  margin: var(--space-12) auto 0;
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.requirement-item:last-child {
+  border-bottom: none;
+}
+
+.requirement-icon {
+  flex-shrink: 0;
+}
+
+/* ===== APPLICATION FORM ===== */
+.master-application {
+  position: relative;
+}
+
+.application-form {
+  max-width: 800px;
+  margin: var(--space-12) auto 0;
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all var(--transition-glass);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: var(--glass-bg-strong);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .master-hero {
+    padding: var(--space-16) 0 var(--space-12);
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  
+  .stat-item {
+    min-width: auto;
+    width: 200px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn-large {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .application-form {
+    padding: var(--space-6);
+  }
+  
+  .requirements-list {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .master-hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .hero-stats {
+    gap: var(--space-3);
+  }
+  
+  .stat-item {
+    width: 150px;
+    padding: var(--space-3);
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .benefit-card {
+    padding: var(--space-4);
+  }
+  
+  .benefit-icon {
+    font-size: 2.5rem;
+  }
+  
+  .application-form {
+    padding: var(--space-4);
+  }
+  
+  .requirements-list {
+    padding: var(--space-4);
+  }
+  
+  .requirement-item {
+    font-size: 1rem;
+    gap: var(--space-3);
+  }
+}
+
+/* ===== HOVER EFFECTS ===== */
+.benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+.benefit-card:hover .benefit-icon {
+  transform: scale(1.1);
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  .benefit-card,
+  .benefit-icon {
+    transition: none !important;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  .benefit-card,
+  .requirements-list,
+  .application-form {
+    background: rgba(15, 23, 42, 0.2);
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(15, 23, 42, 0.3);
+  }
+}

@@ -1,0 +1,129 @@
+/* ===== FOOTNOTES SECTION ===== */
+.footnotes {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-ultra);
+  border-top: 1px solid var(--glass-border);
+}
+
+.footnotes-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footnotes-title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footnotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footnote-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  text-align: left;
+  transition: all var(--transition-glass);
+  position: relative;
+  overflow: hidden;
+}
+
+.footnote-number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-color);
+  color: white;
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+  transition: transform var(--transition-glass);
+}
+
+.footnote-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  padding-top: 4px;
+}
+
+/* ===== HOVER EFFECTS ===== */
+.footnote-item:hover .footnote-number {
+  transform: scale(1.1);
+  background: var(--accent-color);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .footnotes-title {
+    font-size: 1.3rem;
+  }
+  
+  .footnote-item {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+  
+  .footnote-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+  
+  .footnote-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footnote-item {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-3);
+  }
+  
+  .footnote-number {
+    align-self: center;
+  }
+  
+  .footnote-text {
+    padding-top: 0;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  .footnote-item,
+  .footnote-number {
+    transition: none !important;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  .footnotes {
+    background: rgba(15, 23, 42, 0.1);
+  }
+  
+  .footnote-item {
+    background: rgba(15, 23, 42, 0.2);
+  }
+}
