@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="НеваТех - современный сервис ремонта бытовой техники. Вызов мастера как такси - быстро, удобно, надежно.">
+    <meta name="keywords" content="ремонт техники, мастер на дом, сервис ремонта, бытовая техника">
+    <title>НеваТех - Ремонт техники как вызов такси</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass-hover animate-glass-shimmer" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.svg" alt="НеваТех" class="logo-img">
+                <span class="logo-text">НеваТех</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#about" class="nav-link">О нас</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Услуги</a></li>
+                <li class="nav-item"><a href="#how-it-works" class="nav-link">Как работаем</a></li>
+                <li class="nav-item"><a href="#app-preview" class="nav-link">Приложение</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Для мастеров</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="become-master.html" class="dropdown-link">Стать мастером</a></li>
+                        <li><a href="master-dashboard.html" class="dropdown-link">Личный кабинет</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Открыть меню">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content animate-on-scroll">
+                <!-- Мобильная информация о компании (показывается первой на мобильных) -->
+                <div class="mobile-company-intro">
+                    <div class="company-badge">
+                        <span class="brand-text">НеваТех</span>
+                        <span class="company-tagline">Сервис ремонта №1 в СПб</span>
+                    </div>
+                    <h1 class="mobile-hero-title">
+                        Ремонт бытовой техники
+                        <span class="highlight">за 15 минут</span>
+                    </h1>
+                    <p class="mobile-hero-description">
+                        Профессиональные мастера приедут к вам домой и починят любую технику.
+                        Гарантия до 2 лет на все работы.
+                    </p>
+                </div>
+
+                <!-- Десктопная версия заголовка -->
+                <div class="desktop-hero-content">
+                    <h1 class="hero-title">
+                        Ремонт техники<br>
+                        <span class="highlight">как вызов такси</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Быстро найдем проверенного мастера для ремонта вашей бытовой техники.
+                        Один клик — и специалист уже в пути!
+                    </p>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary liquid-button animate-water-droplet" id="call-master-btn">
+                        Вызвать мастера
+                    </button>
+                    <button class="btn btn-secondary glass-hover" id="learn-more-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Как это работает
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Мастеров</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Поддержка</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15 мин</span>
+                        <span class="stat-label">Ответ</span>
+                    </div>
+                </div>
+
+                <!-- Мобильные информационные карточки (видны только на мобильных) -->
+                <div class="mobile-info-cards">
+                    <div class="mobile-info-card">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h4>Быстрый вызов</h4>
+                        <p>Мастер свяжется с вами в течение 15 минут</p>
+                    </div>
+
+                    <div class="mobile-info-card">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <h4>GPS отслеживание</h4>
+                        <p>Следите за мастером в реальном времени</p>
+                    </div>
+
+                    <div class="mobile-info-card">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--checkmark-border)" stroke-width="2" fill="var(--checkmark-bg)"/>
+                            <path d="M9 12l2 2 4-4" stroke="var(--checkmark-icon)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h4>Гарантия качества</h4>
+                        <p>До 2 лет гарантии на все работы</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual animate-from-right">
+                <div class="phone-mockup-hero">
+                    <svg width="320" height="640" viewBox="0 0 320 640" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-phone">
+                        <!-- Phone outline -->
+                        <rect x="20" y="20" width="280" height="600" rx="45" stroke="var(--primary-color)" stroke-width="4" fill="var(--bg-card)"/>
+                        <!-- Screen -->
+                        <rect x="40" y="80" width="240" height="480" rx="25" fill="var(--bg-primary)"/>
+
+                        <!-- Map background -->
+                        <rect x="50" y="100" width="220" height="300" rx="15" fill="var(--bg-secondary)"/>
+
+                        <!-- Map grid lines -->
+                        <g stroke="var(--gray-600)" stroke-width="1" opacity="0.3">
+                            <line x1="50" y1="150" x2="270" y2="150"/>
+                            <line x1="50" y1="200" x2="270" y2="200"/>
+                            <line x1="50" y1="250" x2="270" y2="250"/>
+                            <line x1="50" y1="300" x2="270" y2="300"/>
+                            <line x1="50" y1="350" x2="270" y2="350"/>
+                            <line x1="100" y1="100" x2="100" y2="400"/>
+                            <line x1="150" y1="100" x2="150" y2="400"/>
+                            <line x1="200" y1="100" x2="200" y2="400"/>
+                            <line x1="220" y1="100" x2="220" y2="400"/>
+                        </g>
+
+                        <!-- Master location (wrench icon) -->
+                        <g class="master-marker">
+                            <circle cx="160" cy="250" r="20" fill="var(--primary-color)" stroke="white" stroke-width="3"/>
+                            <g transform="translate(150, 240)">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                                      fill="white" stroke="none" transform="scale(0.8)"/>
+                            </g>
+                        </g>
+
+                        <!-- Customer location -->
+                        <g class="customer-marker">
+                            <circle cx="200" cy="180" r="15" fill="var(--secondary-color)" stroke="white" stroke-width="2"/>
+                            <circle cx="200" cy="180" r="5" fill="white"/>
+                        </g>
+
+                        <!-- Route line -->
+                        <path d="M200 180 Q180 200 160 250" stroke="var(--primary-color)" stroke-width="3" stroke-dasharray="5,5" fill="none" class="route-line"/>
+
+                        <!-- Bottom UI -->
+                        <rect x="60" y="420" width="200" height="120" rx="15" fill="var(--bg-card)" stroke="var(--primary-color)" stroke-width="2"/>
+
+                        <!-- Master info -->
+                        <circle cx="90" cy="450" r="15" fill="var(--primary-color)"/>
+                        <text x="115" y="455" fill="var(--text-primary)" font-size="12" font-weight="bold">Иван М.</text>
+                        <text x="115" y="470" fill="var(--gray-400)" font-size="10">Мастер по ремонту</text>
+
+                        <!-- Rating stars -->
+                        <g transform="translate(115, 475)">
+                            <path d="M0 0l1 2h2l-1.5 1.5L2 6l-2-1-2 1 .5-2.5L-3 2h2l1-2z" fill="var(--secondary-color)" transform="scale(0.6)"/>
+                            <path d="M0 0l1 2h2l-1.5 1.5L2 6l-2-1-2 1 .5-2.5L-3 2h2l1-2z" fill="var(--secondary-color)" transform="translate(8,0) scale(0.6)"/>
+                            <path d="M0 0l1 2h2l-1.5 1.5L2 6l-2-1-2 1 .5-2.5L-3 2h2l1-2z" fill="var(--secondary-color)" transform="translate(16,0) scale(0.6)"/>
+                            <path d="M0 0l1 2h2l-1.5 1.5L2 6l-2-1-2 1 .5-2.5L-3 2h2l1-2z" fill="var(--secondary-color)" transform="translate(24,0) scale(0.6)"/>
+                            <path d="M0 0l1 2h2l-1.5 1.5L2 6l-2-1-2 1 .5-2.5L-3 2h2l1-2z" fill="var(--secondary-color)" transform="translate(32,0) scale(0.6)"/>
+                        </g>
+
+                        <!-- ETA -->
+                        <text x="70" y="510" fill="var(--text-primary)" font-size="11" font-weight="bold">Прибытие через:</text>
+                        <text x="70" y="525" fill="var(--primary-color)" font-size="16" font-weight="bold">12 мин</text>
+
+                        <!-- Call button -->
+                        <rect x="180" y="500" width="60" height="25" rx="12" fill="var(--primary-color)"/>
+                        <text x="210" y="515" fill="white" font-size="10" text-anchor="middle">Позвонить</text>
+
+                        <!-- Home indicator -->
+                        <rect x="140" y="580" width="40" height="4" rx="2" fill="var(--gray-400)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header animate-on-scroll" data-delay="100">
+                <h2 class="section-title">Революция в мире ремонта</h2>
+                <p class="section-subtitle">
+                    Мы создаем экосистему, где клиенты и мастера находят друг друга
+                    быстро и безопасно
+                </p>
+            </div>
+            <div class="about-content">
+                <div class="about-text animate-from-left" data-delay="200">
+                    <h3>Будущее уже здесь</h3>
+                    <p>
+                        НеваТех — это не просто сервис ремонта. Это платформа нового поколения,
+                        которая объединяет лучших мастеров города с теми, кому нужна помощь<sup><a href="#footnote-1" class="footnote-link">1</a></sup>.
+                    </p>
+                    <p>
+                        Скоро запустим мобильное приложение, которое сделает вызов мастера
+                        таким же простым, как заказ такси<sup><a href="#footnote-2" class="footnote-link">2</a></sup>.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Проверенные мастера с рейтингом<sup><a href="#footnote-3" class="footnote-link">3</a></sup></li>
+                        <li>Прозрачное ценообразование<sup><a href="#footnote-4" class="footnote-link">4</a></sup></li>
+                        <li>Отслеживание заказа в реальном времени<sup><a href="#footnote-5" class="footnote-link">5</a></sup></li>
+                        <li>Гарантия на все виды работ<sup><a href="#footnote-6" class="footnote-link">6</a></sup></li>
+                    </ul>
+                </div>
+                <div class="about-visual animate-from-right" data-delay="300">
+                    <div class="tech-grid">
+                        <div class="tech-item animate-scale" data-delay="400">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Мобильное приложение</span>
+                        </div>
+                        <div class="tech-item animate-scale" data-delay="500">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>GPS отслеживание</span>
+                        </div>
+                        <div class="tech-item animate-scale" data-delay="600">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="12,2 15.09,8.26 22,9 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9 8.91,8.26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Система рейтингов</span>
+                        </div>
+                        <div class="tech-item animate-scale" data-delay="700">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="1" y="3" width="15" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 8l2-2 2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20 6v7a2 2 0 0 1-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 7h4M7 11h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Безопасные платежи</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Что мы ремонтируем</h2>
+                <p class="section-subtitle">
+                    Наши мастера работают со всеми видами бытовой техники
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll glass-hover animate-liquid-morph" data-delay="0">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Washing machine body -->
+                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.05"/>
+                            <!-- Control panel -->
+                            <rect x="4" y="2" width="16" height="4" rx="2" fill="currentColor" fill-opacity="0.1"/>
+                            <!-- Control buttons -->
+                            <circle cx="7" cy="4" r="0.5" fill="currentColor"/>
+                            <circle cx="9" cy="4" r="0.5" fill="currentColor"/>
+                            <circle cx="11" cy="4" r="0.5" fill="currentColor"/>
+                            <!-- Door/drum -->
+                            <circle cx="12" cy="14" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="12" cy="14" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <!-- Door handle -->
+                            <path d="M18 14a1 1 0 0 1 1-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Water level indicator -->
+                            <path d="M8 14c0-1 1-2 2-2s2 1 2 2-1 2-2 2-2-1-2-2z" fill="currentColor" fill-opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Стиральные машины</h3>
+                    <p class="service-description">
+                        Ремонт любых неисправностей стиральных машин всех брендов
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена подшипников</li>
+                        <li>Ремонт электроники</li>
+                        <li>Чистка и профилактика</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate-on-scroll glass-hover" data-delay="20">
+                    <div class="service-icon animate-water-droplet">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Refrigerator body -->
+                            <rect x="6" y="2" width="12" height="20" rx="1" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.05"/>
+                            <!-- Freezer compartment -->
+                            <rect x="6" y="2" width="12" height="8" rx="1" fill="currentColor" fill-opacity="0.1"/>
+                            <line x1="6" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="2"/>
+                            <!-- Door handles -->
+                            <rect x="16.5" y="6" width="0.5" height="2" rx="0.25" fill="currentColor"/>
+                            <rect x="16.5" y="14" width="0.5" height="3" rx="0.25" fill="currentColor"/>
+                            <!-- Cooling vents -->
+                            <line x1="8" y1="4" x2="16" y2="4" stroke="currentColor" stroke-width="1"/>
+                            <line x1="8" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="1"/>
+                            <!-- Temperature control -->
+                            <circle cx="14" cy="8" r="1" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <!-- Shelves -->
+                            <line x1="7" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1"/>
+                            <line x1="7" y1="16" x2="17" y2="16" stroke="currentColor" stroke-width="1"/>
+                            <line x1="7" y1="19" x2="17" y2="19" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Холодильники</h3>
+                    <p class="service-description">
+                        Диагностика и ремонт холодильного оборудования
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена компрессора</li>
+                        <li>Ремонт системы охлаждения</li>
+                        <li>Замена уплотнителей</li>
+                    </ul>
+                </div>
+
+                <div class="service-card animate-on-scroll glass-hover animate-liquid-morph" data-delay="40">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Dishwasher body -->
+                            <rect x="4" y="4" width="16" height="18" rx="1" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.05"/>
+                            <!-- Control panel -->
+                            <rect x="4" y="4" width="16" height="3" rx="1" fill="currentColor" fill-opacity="0.1"/>
+                            <!-- Control buttons -->
+                            <circle cx="7" cy="5.5" r="0.5" fill="currentColor"/>
+                            <circle cx="9" cy="5.5" r="0.5" fill="currentColor"/>
+                            <circle cx="11" cy="5.5" r="0.5" fill="currentColor"/>
+                            <!-- Door -->
+                            <rect x="4" y="7" width="16" height="15" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <!-- Door handle -->
+                            <rect x="18" y="12" width="1" height="4" rx="0.5" fill="currentColor"/>
+                            <!-- Dish racks -->
+                            <line x1="6" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1"/>
+                            <line x1="6" y1="13" x2="18" y2="13" stroke="currentColor" stroke-width="1"/>
+                            <line x1="6" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="1"/>
+                            <line x1="6" y1="19" x2="18" y2="19" stroke="currentColor" stroke-width="1"/>
+                            <!-- Spray arms -->
+                            <circle cx="12" cy="11.5" r="1.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <circle cx="12" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Посудомоечные машины</h3>
+                    <p class="service-description">
+                        Профессиональный ремонт посудомоечных машин
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена насосов</li>
+                        <li>Ремонт системы подачи воды</li>
+                        <li>Настройка программ</li>
+                    </ul>
+                </div>
+
+                <div class="service-card animate-on-scroll glass-hover" data-delay="60">
+                    <div class="service-icon animate-water-droplet">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="6" y="8" width="12" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="8" cy="6" r="1" fill="currentColor"/>
+                            <circle cx="10" cy="6" r="1" fill="currentColor"/>
+                            <circle cx="12" cy="6" r="1" fill="currentColor"/>
+                            <circle cx="14" cy="6" r="1" fill="currentColor"/>
+                            <path d="M18 18h2M18 20h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Духовки и плиты</h3>
+                    <p class="service-description">
+                        Ремонт газовых и электрических плит, духовых шкафов
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена нагревательных элементов</li>
+                        <li>Ремонт газовых горелок</li>
+                        <li>Настройка термостатов</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate-on-scroll glass-hover animate-liquid-morph" data-delay="80">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="5" y="8" width="8" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17" cy="10" r="1" fill="currentColor"/>
+                            <circle cx="19" cy="10" r="1" fill="currentColor"/>
+                            <path d="M15 12h4M15 14h2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                            <path d="M7 20v2M17 20v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Микроволновые печи</h3>
+                    <p class="service-description">
+                        Быстрый ремонт микроволновых печей на дому
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена магнетрона</li>
+                        <li>Ремонт электроники</li>
+                        <li>Замена слюдяных пластин</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate-on-scroll glass-hover" data-delay="100">
+                    <div class="service-icon animate-water-droplet">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Vacuum cleaner body -->
+                            <ellipse cx="8" cy="16" rx="4" ry="3" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.05"/>
+                            <!-- Vacuum hose -->
+                            <path d="M12 16c2-2 4-3 6-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path d="M18 14c1-1 2-1 3 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <!-- Vacuum nozzle -->
+                            <rect x="20" y="13" width="2" height="2" rx="0.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/>
+                            <!-- Wheels -->
+                            <circle cx="6" cy="19" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <circle cx="10" cy="19" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <!-- Power button -->
+                            <circle cx="8" cy="14" r="1" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <!-- Dust container -->
+                            <rect x="5" y="12" width="6" height="3" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.1"/>
+                            <!-- Handle -->
+                            <path d="M8 12V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M6 8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Пылесосы</h3>
+                    <p class="service-description">
+                        Ремонт пылесосов всех типов и производителей
+                    </p>
+                    <ul class="service-features">
+                        <li>Замена двигателей</li>
+                        <li>Ремонт шлангов</li>
+                        <li>Чистка фильтров</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Как это работает</h2>
+                <p class="section-subtitle">
+                    Всего 4 простых шага до решения вашей проблемы
+                </p>
+            </div>
+            <div class="steps-container">
+                <div class="step animate-on-scroll" data-delay="100">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Опишите проблему</h3>
+                        <p class="step-description">
+                            Расскажите, что случилось с техникой. Наша система подберет подходящего специалиста
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step animate-on-scroll" data-delay="200">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Выберите мастера</h3>
+                        <p class="step-description">
+                            Получите предложения от проверенных мастеров с рейтингом и отзывами
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step animate-on-scroll" data-delay="300">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- GPS tracking device -->
+                            <rect x="6" y="4" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.05"/>
+                            <!-- Screen -->
+                            <rect x="8" y="6" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.1"/>
+                            <!-- Map on screen -->
+                            <path d="M9 8l2 1 2-1 2 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                            <path d="M9 10l2 1 2-1 2 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                            <!-- Location pin -->
+                            <path d="M12 7.5l1 1.5h-2l1-1.5z" fill="var(--primary-color)"/>
+                            <!-- GPS signal waves -->
+                            <path d="M12 2c-1 0-2 1-2 2M12 2c1 0 2 1 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            <path d="M12 1c-1.5 0-3 1.5-3 3M12 1c1.5 0 3 1.5 3 3" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+                            <!-- Buttons -->
+                            <circle cx="10" cy="15" r="1" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <circle cx="12" cy="15" r="1" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <circle cx="14" cy="15" r="1" stroke="currentColor" stroke-width="1" fill="none"/>
+                            <!-- Antenna -->
+                            <line x1="12" y1="4" x2="12" y2="2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Отслеживайте прибытие</h3>
+                        <p class="step-description">
+                            Следите за местоположением мастера в реальном времени, как в такси
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step animate-on-scroll" data-delay="400">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Checkmark icon -->
+                            <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2.5" fill="white"/>
+                            <path d="M9 12l2 2 4-4" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Получите результат</h3>
+                        <p class="step-description">
+                            Мастер починит технику, вы оплачиваете через приложение и оставляете отзыв
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Почему выбирают ТехНева</h2>
+                <p class="section-subtitle">
+                    Преимущества нашего сервиса ремонта техники
+                </p>
+            </div>
+            <div class="checklist-container">
+                <div class="checklist-column animate-from-left" data-delay="0">
+                    <div class="checklist-item" data-delay="20">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Быстрый отклик</h4>
+                            <p>Мастер свяжется с вами в течение 15 минут</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="40">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Проверенные мастера</h4>
+                            <p>Все специалисты имеют опыт работы от 5 лет</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="60">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Гарантия качества</h4>
+                            <p>До 2 лет гарантии на выполненные работы</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="80">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Честные цены</h4>
+                            <p>Прозрачное ценообразование без скрытых доплат</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-column animate-from-right" data-delay="30">
+                    <div class="checklist-item" data-delay="50">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Поддержка 24/7</h4>
+                            <p>Круглосуточная служба поддержки клиентов</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="70">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Безналичный расчет</h4>
+                            <p>Оплата картой или через мобильное приложение</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="90">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Оригинальные запчасти</h4>
+                            <p>Используем только качественные комплектующие</p>
+                        </div>
+                    </div>
+
+                    <div class="checklist-item" data-delay="100">
+                        <div class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-color)"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="check-content">
+                            <h4>Выезд в день обращения</h4>
+                            <p>Мастер приедет в удобное для вас время</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview Section -->
+    <section class="app-preview" id="app-preview">
+        <div class="container">
+            <div class="app-preview-content">
+                <div class="app-info animate-from-left" data-delay="100">
+                    <h2 class="section-title">Скоро: мобильное приложение</h2>
+                    <p class="section-subtitle">
+                        Управляйте ремонтом техники прямо с телефона
+                    </p>
+                    <div class="app-features">
+                        <div class="app-feature animate-on-scroll" data-delay="200">
+                            <div class="feature-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Интуитивный интерфейс</h4>
+                                <p>Простое и понятное приложение для всех возрастов</p>
+                            </div>
+                        </div>
+                        <div class="app-feature animate-on-scroll" data-delay="300">
+                            <div class="feature-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Карта в реальном времени</h4>
+                                <p>Отслеживайте местоположение мастера на карте</p>
+                            </div>
+                        </div>
+                        <div class="app-feature animate-on-scroll" data-delay="400">
+                            <div class="feature-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Чат с мастером</h4>
+                                <p>Общайтесь с специалистом прямо в приложении</p>
+                            </div>
+                        </div>
+                        <div class="app-feature animate-on-scroll" data-delay="500">
+                            <div class="feature-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="12,2 15.09,8.26 22,9 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9 8.91,8.26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Система отзывов</h4>
+                                <p>Оценивайте работу мастеров и читайте отзывы</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-download">
+                        <p class="download-text">Подпишитесь на уведомления о запуске:</p>
+                        <form class="notify-form" id="notify-form">
+                            <input type="email" placeholder="Ваш email" class="email-input" required>
+                            <button type="submit" class="btn btn-primary">Уведомить меня</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="app-mockup animate-from-right" data-delay="200">
+                    <div class="phone-container">
+                        <svg width="300" height="600" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg" class="phone-svg">
+                            <!-- Phone outline -->
+                            <rect x="20" y="20" width="260" height="560" rx="40" stroke="currentColor" stroke-width="4" fill="var(--bg-card)"/>
+                            <!-- Screen -->
+                            <rect x="40" y="80" width="220" height="440" rx="20" fill="var(--bg-primary)"/>
+                            <!-- Home indicator -->
+                            <rect x="130" y="540" width="40" height="4" rx="2" fill="currentColor"/>
+                            <!-- App content -->
+                            <g class="app-content">
+                                <!-- Header -->
+                                <rect x="50" y="100" width="200" height="40" rx="8" fill="var(--primary-color)"/>
+                                <text x="150" y="125" text-anchor="middle" fill="white" font-size="16" font-weight="bold">НеваТех</text>
+
+                                <!-- Service cards -->
+                                <rect x="60" y="160" width="80" height="80" rx="12" fill="var(--bg-secondary)" stroke="var(--primary-color)" stroke-width="2"/>
+                                <rect x="160" y="160" width="80" height="80" rx="12" fill="var(--bg-secondary)" stroke="var(--primary-color)" stroke-width="2"/>
+                                <rect x="60" y="260" width="80" height="80" rx="12" fill="var(--bg-secondary)" stroke="var(--primary-color)" stroke-width="2"/>
+                                <rect x="160" y="260" width="80" height="80" rx="12" fill="var(--bg-secondary)" stroke="var(--primary-color)" stroke-width="2"/>
+
+                                <!-- Bottom navigation -->
+                                <rect x="50" y="460" width="200" height="50" rx="8" fill="var(--bg-secondary)"/>
+                                <circle cx="80" cy="485" r="8" fill="var(--primary-color)"/>
+                                <circle cx="120" cy="485" r="8" fill="var(--gray-400)"/>
+                                <circle cx="160" cy="485" r="8" fill="var(--gray-400)"/>
+                                <circle cx="200" cy="485" r="8" fill="var(--gray-400)"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Свяжитесь с нами</h2>
+                <p class="section-subtitle">
+                    Готовы помочь с ремонтом вашей техники прямо сейчас
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info animate-on-scroll">
+                    <div class="contact-item">
+                        <div class="contact-icon phone-icon">
+                            📞
+                        </div>
+                        <div class="contact-details">
+                            <h4>Горячая линия</h4>
+                            <p><a href="tel:+78123456789" class="contact-link">+7 (812) 345-67-89</a></p>
+                            <span>Круглосуточно, без выходных</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon email-icon">
+                            📧
+                        </div>
+                        <div class="contact-details">
+                            <h4>Электронная почта</h4>
+                            <p><a href="mailto:info@nevatech.ru" class="contact-link">info@nevatech.ru</a></p>
+                            <span>Ответим в течение 30 минут</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon location-icon">
+                            🏢
+                        </div>
+                        <div class="contact-details">
+                            <h4>Главный офис</h4>
+                            <p>Санкт-Петербург, Невский пр., 100</p>
+                            <span>Пн-Пт: 9:00-18:00, Сб-Вс: 10:00-16:00</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon whatsapp-icon">
+                            💬
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/78123456789" class="contact-link" target="_blank">+7 (812) 345-67-89</a></p>
+                            <span>Быстрые ответы в мессенджере</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon telegram-icon">
+                            ✈️
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telegram</h4>
+                            <p><a href="https://t.me/nevatech_bot" class="contact-link" target="_blank">@nevatech_bot</a></p>
+                            <span>Мгновенные уведомления о заказах</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form animate-on-scroll">
+                    <div class="form-header">
+                        <h3>Оставьте заявку</h3>
+                        <p>Мы свяжемся с вами в течение 15 минут</p>
+                    </div>
+                    <form id="contact-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ваше имя *</label>
+                                <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Тип техники *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Выберите тип техники</option>
+                                <option value="washing-machine">🧺 Стиральная машина</option>
+                                <option value="refrigerator">❄️ Холодильник</option>
+                                <option value="dishwasher">🍽️ Посудомоечная машина</option>
+                                <option value="oven">🔥 Духовка/плита</option>
+                                <option value="microwave">📡 Микроволновка</option>
+                                <option value="vacuum">🧹 Пылесос</option>
+                                <option value="air-conditioner">❄️ Кондиционер</option>
+                                <option value="water-heater">🚿 Водонагреватель</option>
+                                <option value="other">🔧 Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Описание проблемы</label>
+                            <textarea id="message" name="message" placeholder="Опишите, что случилось с техникой..." rows="4"></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" required>
+                                <span class="checkmark"></span>
+                                Согласен с <a href="#" class="privacy-link">политикой конфиденциальности</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Отправить заявку</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footnotes Section -->
+    <section class="footnotes" id="footnotes">
+        <div class="container">
+            <div class="footnotes-content">
+                <h3 class="footnotes-title">Примечания</h3>
+                <div class="footnotes-list">
+                    <div class="footnote-item" id="footnote-1">
+                        <span class="footnote-number">1</span>
+                        <p class="footnote-text">Платформа находится в стадии разработки. Планируемый запуск — Q2 2024.</p>
+                    </div>
+                    <div class="footnote-item" id="footnote-2">
+                        <span class="footnote-number">2</span>
+                        <p class="footnote-text">Мобильное приложение будет доступно для iOS и Android. Бета-тестирование начнется в марте 2024.</p>
+                    </div>
+                    <div class="footnote-item" id="footnote-3">
+                        <span class="footnote-number">3</span>
+                        <p class="footnote-text">Все мастера проходят проверку документов, квалификации и получают рейтинг на основе отзывов клиентов.</p>
+                    </div>
+                    <div class="footnote-item" id="footnote-4">
+                        <span class="footnote-number">4</span>
+                        <p class="footnote-text">Цены формируются на основе сложности работы, времени выполнения и рыночных тарифов. Без скрытых доплат.</p>
+                    </div>
+                    <div class="footnote-item" id="footnote-5">
+                        <span class="footnote-number">5</span>
+                        <p class="footnote-text">GPS-трекинг мастера, уведомления о статусе заказа, примерное время прибытия — как в службах такси.</p>
+                    </div>
+                    <div class="footnote-item" id="footnote-6">
+                        <span class="footnote-number">6</span>
+                        <p class="footnote-text">Гарантия на выполненные работы от 30 дней до 1 года в зависимости от типа ремонта.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-text">НеваТех</span>
+                    <p>Ваш надежный партнер в ремонте бытовой техники</p>
+                </div>
+
+                <div class="footer-links-row">
+                    <a href="#services">Услуги</a>
+                    <a href="become-master.html">Стать мастером</a>
+                    <a href="master-dashboard.html">Личный кабинет</a>
+                    <a href="faq.html">FAQ</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+
+                <div class="footer-contacts">
+                    📞 <a href="tel:+78123456789">+7 (812) 345-67-89</a> •
+                    📧 <a href="mailto:info@nevatech.ru">info@nevatech.ru</a> •
+                    🏢 Санкт-Петербург, Невский пр., 100
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © 2024 НеваТех. Все права защищены.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Call Master -->
+    <div class="modal" id="call-master-modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close">&times;</span>
+            <h3>Вызвать мастера</h3>
+            <p>Скоро эта функция будет доступна в мобильном приложении!</p>
+            <p>А пока вы можете оставить заявку через форму обратной связи.</p>
+            <button class="btn btn-primary" id="go-to-contact">Оставить заявку</button>
+        </div>
+    </div>
+
+    <!-- EmailJS for form submissions -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/forms.js"></script>
+
+</body>
+</html>

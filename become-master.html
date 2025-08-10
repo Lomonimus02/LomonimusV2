@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стать мастером - НеваТех</title>
+    <meta name="description" content="Присоединяйтесь к команде профессиональных мастеров НеваТех. Стабильный доход, гибкий график, поддержка 24/7">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.svg" alt="НеваТех" class="logo-img">
+                <span class="logo-text">НеваТех</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html#about" class="nav-link">О нас</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Услуги</a></li>
+                <li class="nav-item"><a href="index.html#how-it-works" class="nav-link">Как работаем</a></li>
+                <li class="nav-item"><a href="index.html#app-preview" class="nav-link">Приложение</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Для мастеров</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="become-master.html" class="dropdown-link">Стать мастером</a></li>
+                        <li><a href="master-dashboard.html" class="dropdown-link">Личный кабинет</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Открыть меню">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="master-hero">
+        <div class="hero-background">
+            <div class="hero-pattern"></div>
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="master-hero-content">
+                <div class="hero-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="var(--accent-color)"/>
+                    </svg>
+                    <span>Лучшие условия для мастеров</span>
+                </div>
+                <h1 class="master-hero-title">
+                    Стать мастером
+                    <span class="gradient-text">НеваТех</span>
+                </h1>
+                <p class="master-hero-subtitle">
+                    Присоединяйтесь к команде из <strong>500+ профессионалов</strong> и получайте
+                    <strong>стабильный доход до 200,000₽</strong> от ремонта бытовой техники
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Мастеров</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Поддержка</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#master-application" class="btn btn-primary btn-large hero-cta">
+                        <span>Подать заявку</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#benefits" class="btn btn-outline btn-large">
+                        <span>Узнать больше</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="card-avatar">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="var(--primary-color)" stroke-width="2"/>
+                                <circle cx="12" cy="7" r="4" stroke="var(--primary-color)" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-name">Алексей М.</div>
+                            <div class="card-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-text">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-stats">
+                        <div class="card-stat">
+                            <span class="stat-value">156</span>
+                            <span class="stat-name">Заказов</span>
+                        </div>
+                        <div class="card-stat">
+                            <span class="stat-value">98%</span>
+                            <span class="stat-name">Успех</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2>Преимущества работы с НеваТех</h2>
+                <p class="section-subtitle">Почему мастера выбирают нас</p>
+            </div>
+            <div class="grid-3">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--checkmark-border)" stroke-width="2" fill="var(--checkmark-bg)"/>
+                            <path d="M12 6v12M16 8h-3a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H8" stroke="var(--checkmark-icon)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Высокий доход</h3>
+                    <p>Зарабатывайте от 80,000 до 200,000 рублей в месяц в зависимости от количества заказов</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--checkmark-border)" stroke-width="2" fill="var(--checkmark-bg)"/>
+                            <path d="M12 6v6l4 2" stroke="var(--checkmark-icon)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Гибкий график</h3>
+                    <p>Работайте когда удобно вам. Выбирайте заказы по времени и локации</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--checkmark-border)" stroke-width="2" fill="var(--checkmark-bg)"/>
+                            <path d="M9 12l2 2 4-4" stroke="var(--checkmark-icon)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Круглосуточная техническая поддержка и помощь в сложных ситуациях</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2>Требования к мастерам</h2>
+                <p class="section-subtitle">Что нужно для работы с нами</p>
+            </div>
+            <div class="grid-2">
+                <div class="requirement-list">
+                    <h3>Обязательные требования</h3>
+                    <ul class="checklist">
+                        <li>Опыт ремонта бытовой техники от 3 лет</li>
+                        <li>Наличие собственного инструмента</li>
+                        <li>Автомобиль для выездов</li>
+                        <li>Знание основ электроники</li>
+                        <li>Ответственность и пунктуальность</li>
+                    </ul>
+                </div>
+                <div class="requirement-list">
+                    <h3>Будет плюсом</h3>
+                    <ul class="checklist">
+                        <li>Профильное техническое образование</li>
+                        <li>Сертификаты производителей техники</li>
+                        <li>Опыт работы в сервисных центрах</li>
+                        <li>Знание английского языка</li>
+                        <li>Положительные отзывы клиентов</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2>Как стать мастером НеваТех</h2>
+                <p class="section-subtitle">Простой и быстрый процесс регистрации - всего 4 шага до начала работы</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="14,2 14,8 20,8" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="10,9 9,9 8,9" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Подача заявки</h3>
+                    <p>Заполните подробную форму с информацией о себе, опыте работы и специализации</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="var(--primary-color)" stroke-width="2"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Собеседование</h3>
+                    <p>Пройдите онлайн-собеседование с нашим HR-менеджером (30-45 минут)</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="9,11 12,14 22,4" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Тестовое задание</h3>
+                    <p>Выполните 1-2 тестовых заказа для оценки качества работы и получения рейтинга</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="var(--primary-color)" stroke-width="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="17" x2="12" y2="21" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="10" r="3" stroke="var(--primary-color)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Начало работы</h3>
+                    <p>Получите доступ к мобильному приложению и начинайте принимать заказы в вашем районе</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="section" id="master-application">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon phone-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Горячая линия для мастеров</h4>
+                            <p><a href="tel:+78123456789" class="contact-link">+7 (812) 345-67-89</a></p>
+                            <span>Поддержка 24/7</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon email-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="18" cy="8" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email для мастеров</h4>
+                            <p><a href="mailto:masters@nevatech.ru" class="contact-link">masters@nevatech.ru</a></p>
+                            <span>Ответим в течение часа</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon location-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2.5"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2.5"/>
+                                <rect x="10" y="8" width="4" height="4" rx="1" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Офис для мастеров</h4>
+                            <p>Санкт-Петербург, Невский пр., 100</p>
+                            <span>Пн-Пт: 9:00-18:00, Сб: 10:00-16:00</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon telegram-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 2L3 8.5L10 12L13 19L21 2Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 12L21 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="15" cy="6" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telegram канал</h4>
+                            <p><a href="https://t.me/nevatech_masters" class="contact-link" target="_blank">@nevatech_masters</a></p>
+                            <span>Новости и обновления</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form animate-on-scroll">
+                    <div class="form-header">
+                        <h3>Стать мастером НеваТех</h3>
+                        <p>Мы свяжемся с вами в течение 15 минут</p>
+                    </div>
+                    <form id="master-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ваше имя *</label>
+                                <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialization">Специализация *</label>
+                            <select id="specialization" name="specialization" required>
+                                <option value="">Выберите специализацию</option>
+                                <option value="washing-machine">🧺 Стиральные машины</option>
+                                <option value="refrigerator">❄️ Холодильники</option>
+                                <option value="dishwasher">🍽️ Посудомоечные машины</option>
+                                <option value="oven">🔥 Духовки/плиты</option>
+                                <option value="microwave">📡 Микроволновки</option>
+                                <option value="vacuum">🧹 Пылесосы</option>
+                                <option value="air-conditioner">❄️ Кондиционеры</option>
+                                <option value="water-heater">🚿 Водонагреватели</option>
+                                <option value="universal">🔧 Универсальный мастер</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Опыт работы</label>
+                            <textarea id="message" name="message" placeholder="Расскажите о своем опыте работы, навыках, образовании..." rows="4"></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" required>
+                                <span class="checkmark"></span>
+                                Согласен с <a href="#" class="privacy-link">политикой конфиденциальности</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Отправить заявку</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Benefits -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>Почему мастера выбирают НеваТех</h2>
+                <p class="section-subtitle">Присоединяйтесь к команде профессионалов</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon-large">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-light)"/>
+                            <path d="M12 6v12M16 8h-3a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H8" stroke="var(--primary-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4>Стабильный доход</h4>
+                    <p>Гарантированные заказы каждый день. Средний доход мастера 120,000₽ в месяц</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon-large">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-light)"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4>Довольные клиенты</h4>
+                    <p>Работайте с благодарными клиентами. 98% положительных отзывов о наших мастерах</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon-large">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-light)"/>
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="var(--primary-color)" stroke-width="2"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4>Команда профессионалов</h4>
+                    <p>Станьте частью дружной команды из 500+ мастеров по всей России</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon-large">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="var(--primary-color)" stroke-width="2" fill="var(--primary-light)"/>
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="var(--primary-color)" stroke-width="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="12" y1="17" x2="12" y2="21" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4>Современные технологии</h4>
+                    <p>Удобное мобильное приложение, онлайн-оплата, GPS-навигация к клиентам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-text">НеваТех</span>
+                    <p>Ваш надежный партнер в ремонте бытовой техники</p>
+                </div>
+
+                <div class="footer-links-row">
+                    <a href="index.html#services">Услуги</a>
+                    <a href="become-master.html">Стать мастером</a>
+                    <a href="master-dashboard.html">Личный кабинет</a>
+                    <a href="faq.html">FAQ</a>
+                    <a href="index.html#contact">Контакты</a>
+                </div>
+
+                <div class="footer-contacts">
+                    📞 <a href="tel:+78123456789">+7 (812) 345-67-89</a> •
+                    📧 <a href="mailto:info@nevatech.ru">info@nevatech.ru</a> •
+                    🏢 Санкт-Петербург, Невский пр., 100
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © 2024 НеваТех. Все права защищены.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EmailJS for form submissions -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+</body>
+</html>

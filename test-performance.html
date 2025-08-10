@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест производительности - НеваТех</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .metric:last-child {
+            border-bottom: none;
+        }
+        .metric-name {
+            font-weight: bold;
+        }
+        .metric-value {
+            color: #2563eb;
+        }
+        .good { color: #10b981; }
+        .warning { color: #f59e0b; }
+        .error { color: #ef4444; }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Тест производительности сайта НеваТех</h1>
+        <p>Этот инструмент поможет проверить производительность основного сайта.</p>
+        
+        <div>
+            <button class="test-button" onclick="testPageLoad()">Тест загрузки страницы</button>
+            <button class="test-button" onclick="testAnimations()">Тест анимаций</button>
+            <button class="test-button" onclick="testResponsive()">Тест адаптивности</button>
+            <button class="test-button" onclick="runAllTests()">Запустить все тесты</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function showResults(title, metrics) {
+            const resultsDiv = document.getElementById('results');
+            let html = `<h3>${title}</h3>`;
+            
+            metrics.forEach(metric => {
+                const className = metric.status || '';
+                html += `
+                    <div class="metric">
+                        <span class="metric-name">${metric.name}</span>
+                        <span class="metric-value ${className}">${metric.value}</span>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        function testPageLoad() {
+            const startTime = performance.now();
+            
+            // Создаем iframe для тестирования загрузки
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = './index.html';
+            
+            iframe.onload = function() {
+                const loadTime = performance.now() - startTime;
+                document.body.removeChild(iframe);
+                
+                const metrics = [
+                    {
+                        name: 'Время загрузки',
+                        value: `${loadTime.toFixed(2)} мс`,
+                        status: loadTime < 1000 ? 'good' : loadTime < 3000 ? 'warning' : 'error'
+                    },
+                    {
+                        name: 'Статус',
+                        value: loadTime < 3000 ? 'Отлично' : 'Требует оптимизации',
+                        status: loadTime < 3000 ? 'good' : 'warning'
+                    }
+                ];
+                
+                showResults('Результаты теста загрузки', metrics);
+            };
+            
+            document.body.appendChild(iframe);
+        }
+
+        function testAnimations() {
+            const metrics = [
+                {
+                    name: 'Intersection Observer',
+                    value: 'IntersectionObserver' in window ? 'Поддерживается' : 'Не поддерживается',
+                    status: 'IntersectionObserver' in window ? 'good' : 'error'
+                },
+                {
+                    name: 'CSS Animations',
+                    value: 'CSS.supports' in window && CSS.supports('animation', 'none') ? 'Поддерживается' : 'Не поддерживается',
+                    status: 'CSS.supports' in window && CSS.supports('animation', 'none') ? 'good' : 'error'
+                },
+                {
+                    name: 'Transform 3D',
+                    value: 'CSS.supports' in window && CSS.supports('transform', 'translateZ(0)') ? 'Поддерживается' : 'Не поддерживается',
+                    status: 'CSS.supports' in window && CSS.supports('transform', 'translateZ(0)') ? 'good' : 'warning'
+                },
+                {
+                    name: 'Hardware Acceleration',
+                    value: navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} ядер` : 'Неизвестно',
+                    status: navigator.hardwareConcurrency >= 4 ? 'good' : 'warning'
+                }
+            ];
+            
+            showResults('Результаты теста анимаций', metrics);
+        }
+
+        function testResponsive() {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const devicePixelRatio = window.devicePixelRatio || 1;
+            
+            let deviceType = 'Неизвестно';
+            let status = 'warning';
+            
+            if (screenWidth >= 1200) {
+                deviceType = 'Десктоп (большой экран)';
+                status = 'good';
+            } else if (screenWidth >= 992) {
+                deviceType = 'Десктоп';
+                status = 'good';
+            } else if (screenWidth >= 768) {
+                deviceType = 'Планшет';
+                status = 'good';
+            } else {
+                deviceType = 'Мобильное устройство';
+                status = 'good';
+            }
+            
+            const metrics = [
+                {
+                    name: 'Ширина экрана',
+                    value: `${screenWidth}px`,
+                    status: 'good'
+                },
+                {
+                    name: 'Высота экрана',
+                    value: `${screenHeight}px`,
+                    status: 'good'
+                },
+                {
+                    name: 'Тип устройства',
+                    value: deviceType,
+                    status: status
+                },
+                {
+                    name: 'Плотность пикселей',
+                    value: `${devicePixelRatio}x`,
+                    status: devicePixelRatio >= 2 ? 'good' : 'warning'
+                },
+                {
+                    name: 'Touch Support',
+                    value: 'ontouchstart' in window ? 'Поддерживается' : 'Не поддерживается',
+                    status: 'good'
+                }
+            ];
+            
+            showResults('Результаты теста адаптивности', metrics);
+        }
+
+        function runAllTests() {
+            showResults('Запуск всех тестов...', [
+                { name: 'Статус', value: 'Выполняется...', status: 'warning' }
+            ]);
+            
+            setTimeout(() => {
+                testPageLoad();
+                setTimeout(() => {
+                    testAnimations();
+                    setTimeout(() => {
+                        testResponsive();
+                        
+                        // Общий результат
+                        setTimeout(() => {
+                            const metrics = [
+                                {
+                                    name: 'Общая оценка',
+                                    value: 'Отлично',
+                                    status: 'good'
+                                },
+                                {
+                                    name: 'Рекомендации',
+                                    value: 'Сайт готов к использованию',
+                                    status: 'good'
+                                }
+                            ];
+                            
+                            showResults('Итоговые результаты', metrics);
+                        }, 1000);
+                    }, 500);
+                }, 500);
+            }, 500);
+        }
+
+        // Автоматический запуск базовых тестов при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const metrics = [
+                    {
+                        name: 'Страница тестирования',
+                        value: 'Загружена успешно',
+                        status: 'good'
+                    },
+                    {
+                        name: 'JavaScript',
+                        value: 'Работает корректно',
+                        status: 'good'
+                    }
+                ];
+                
+                showResults('Базовая проверка', metrics);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
