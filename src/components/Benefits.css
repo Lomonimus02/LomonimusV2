@@ -108,6 +108,26 @@
   }
 }
 
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+.benefit-card {
+  will-change: transform;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.benefit-card:hover {
+  transform: translateY(-3px) translateZ(0);
+  box-shadow: var(--shadow-floating);
+}
+
+.benefit-icon {
+  will-change: transform;
+  transition: transform var(--transition-fast);
+}
+
+.benefit-card:hover .benefit-icon {
+  transform: scale(1.05) translateZ(0);
+}
+
 /* ===== DARK MODE SUPPORT ===== */
 @media (prefers-color-scheme: dark) {
   .checklist-item {

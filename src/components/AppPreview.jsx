@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import useResponsiveAnimations from '../hooks/useResponsiveAnimations';
 import './AppPreview.css';
 
 const AppPreview = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.1 });
-  
+  const { motionVariants, isMobile } = useResponsiveAnimations();
+
   const [email, setEmail] = useState('');
 
   const features = [
@@ -62,20 +64,22 @@ const AppPreview = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
+        staggerChildren: 0.08,
+        delayChildren: 0.15
       }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut"
+        duration: 0.4,
+        type: "spring",
+        stiffness: 300,
+        damping: 25
       }
     }
   };
@@ -86,9 +90,13 @@ const AppPreview = () => {
         <div className="app-preview-content">
           <motion.div
             className="app-info"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            variants={motionVariants.slideInLeft}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            transition={{
+              ...motionVariants.slideInLeft.visible.transition,
+              delay: 0.1
+            }}
           >
             <h2 className="section-title">
               Скоро: <span className="highlight shimmer">мобильное приложение</span>

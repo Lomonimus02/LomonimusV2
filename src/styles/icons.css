@@ -46,14 +46,16 @@
 
 /* Icon containers */
 .service-icon,
-.feature-icon,
 .step-icon {
   position: relative;
   overflow: hidden;
 }
 
+.feature-icon {
+  position: relative;
+}
+
 .service-icon::before,
-.feature-icon::before,
 .step-icon::before {
   content: '';
   position: absolute;

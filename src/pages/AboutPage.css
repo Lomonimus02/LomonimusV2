@@ -275,12 +275,21 @@
 /* ===== HOVER EFFECTS ===== */
 .value-card:hover,
 .team-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px) translateZ(0);
 }
 
 .value-card:hover .value-icon,
 .team-card:hover .member-avatar {
-  transform: scale(1.1);
+  transform: scale(1.05) translateZ(0);
+}
+
+/* Performance optimizations */
+.value-card,
+.team-card,
+.value-icon,
+.member-avatar {
+  will-change: transform;
+  transition: transform var(--transition-smooth);
 }
 
 /* ===== RESPONSIVE DESIGN ===== */

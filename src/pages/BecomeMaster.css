@@ -111,6 +111,8 @@
   font-size: 3rem;
   margin-bottom: var(--space-4);
   display: block;
+  color: var(--primary-color);
+  transition: all var(--transition-smooth);
 }
 
 .benefit-title {

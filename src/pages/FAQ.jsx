@@ -80,7 +80,7 @@ const FAQ = () => {
             className="faq-hero-content"
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 20 }}
           >
             <h1 className="page-title">
               Часто задаваемые <span className="highlight shimmer">вопросы</span>
@@ -102,7 +102,7 @@ const FAQ = () => {
                 className="faq-item glass"
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.08, type: "spring", stiffness: 150, damping: 20 }}
               >
                 <button
                   className="faq-question"
@@ -113,7 +113,7 @@ const FAQ = () => {
                   <motion.span
                     className="faq-toggle"
                     animate={{ rotate: openItems.has(item.id) ? 45 : 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.2, type: "spring", stiffness: 300, damping: 25 }}
                   >
                     +
                   </motion.span>

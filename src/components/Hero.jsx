@@ -1,24 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useAnimation, useScroll, useTransform } from 'framer-motion';
+import useResponsiveAnimations from '../hooks/useResponsiveAnimations';
 import './Hero.css';
 
 const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const controls = useAnimation();
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const { isMobile, motionVariants, animationConfig } = useResponsiveAnimations();
+
+  // Адаптивные параметры parallax
+  const parallaxRange = isMobile ? [0, 200] : [0, 500];
+  const parallaxOffset = isMobile ? [0, 50] : [0, 150];
+  const y = useTransform(scrollY, parallaxRange, parallaxOffset);
+  const opacity = useTransform(scrollY, [0, isMobile ? 200 : 300], [1, 0]);
 
   useEffect(() => {
+    let ticking = false;
+    let lastTime = 0;
+
     const handleMouseMove = (e) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100
-      });
+      const now = performance.now();
+      // Throttle to max 30fps for mouse tracking
+      if (now - lastTime < 33) return;
+
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setMousePosition({
+            x: (e.clientX / window.innerWidth) * 100,
+            y: (e.clientY / window.innerHeight) * 100
+          });
+          ticking = false;
+          lastTime = now;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    // Only add mouse tracking on desktop
+    const isMobile = window.innerWidth <= 768;
+    if (!isMobile) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
+
+    return () => {
+      if (!isMobile) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
+    };
   }, []);
 
   const scrollToSection = (sectionId) => {
@@ -43,58 +72,25 @@ const Hero = () => {
     { number: '15 мин', label: 'Ответ' }
   ];
 
-  const features = [
-    {
-      title: 'Быстрый вызов',
-      description: 'Мастер свяжется с вами в течение 15 минут'
-    },
-    {
-      title: 'GPS отслеживание',
-      description: 'Следите за мастером в реальном времени'
-    },
-    {
-      title: 'Гарантия качества',
-      description: 'До 2 лет гарантии на все работы'
-    }
-  ];
+  // Убираем неиспользуемый массив features
 
   return (
     <section className="hero" id="hero">
-
-      <div className="hero-container">
-        <div className="hero-content">
+      <div className="container">
+        <div className="hero-container">
+          <div className="hero-content">
           {/* Main Title - Always First */}
           <div className="hero-main-content">
-            {/* Mobile Company Info */}
-            <div className="mobile-company-intro">
-              <div className="company-badge glass">
-                <span className="brand-text">НеваТех</span>
-                <span className="company-tagline">Сервис ремонта №1 в СПб</span>
-              </div>
-            </div>
-
-            {/* Main Title */}
+            {/* Main Title - Единый для всех устройств */}
             <h1 className="hero-title">
-              <span className="mobile-title">
-                Ремонт бытовой техники
-                <span className="highlight">за 15 минут</span>
-              </span>
-              <span className="desktop-title">
-                Ремонт техники<br />
-                <span className="highlight">как вызов такси</span>
-              </span>
+              Ремонт техники<br />
+              <span className="highlight">как вызов такси</span>
             </h1>
-            
-            {/* Subtitle/Description */}
+
+            {/* Subtitle/Description - Единое для всех устройств */}
             <p className="hero-subtitle">
-              <span className="mobile-description">
-                Профессиональные мастера приедут к вам домой и починят любую технику.
-                Гарантия до 2 лет на все работы.
-              </span>
-              <span className="desktop-description">
-                Быстро найдем проверенного мастера для ремонта вашей бытовой техники.
-                Один клик — и специалист уже в пути!
-              </span>
+              Быстро найдем проверенного мастера для ремонта вашей бытовой техники.
+              Один клик — и специалист уже в пути!
             </p>
           </div>
 
@@ -106,17 +102,17 @@ const Hero = () => {
             >
               Вызвать мастера
             </button>
-            
+
             <button
               className="btn btn-secondary glass"
               onClick={() => scrollToSection('about')}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path 
-                  d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" 
-                  stroke="currentColor" 
-                  strokeWidth="2" 
-                  strokeLinecap="round" 
+                <path
+                  d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
@@ -134,15 +130,7 @@ const Hero = () => {
             ))}
           </div>
 
-          {/* Mobile Info Cards */}
-          <div className="mobile-info-cards">
-            {features.map((feature, index) => (
-              <div key={feature.title} className="mobile-info-card glass">
-                <h4>{feature.title}</h4>
-                <p>{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          {/* Убираем дублирующие мобильные карточки - информация уже есть в статистике */}
         </div>
 
         {/* Hero Visual */}
@@ -208,6 +196,7 @@ const Hero = () => {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
