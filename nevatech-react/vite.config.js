@@ -6,13 +6,13 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true,
-    // Allow Render domain for dev server
-    allowedHosts: ['lomonimusv2-2.onrender.com']
+    // Allow Render domains for dev server
+    allowedHosts: ['lomonimusv2.onrender.com', 'lomonimusv2-2.onrender.com', "lomonimusv2-1.onrender.com", "lomonimusv2-3.onrender.com"]
   },
   preview: {
     host: true,
-    // Ensure Render preview server accepts the domain
-    allowedHosts: ['lomonimusv2-2.onrender.com']
+    // Ensure Render preview server accepts the domains
+    allowedHosts: ['lomonimusv2.onrender.com', 'lomonimusv2-2.onrender.com', "lomonimusv2-1.onrender.com", "lomonimusv2-3.onrender.com"]
   },
   build: {
     outDir: 'dist',
