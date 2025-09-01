@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import useResponsiveAnimations from '../hooks/useResponsiveAnimations';
 import './HowItWorks.css';
 
 const HowItWorks = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.1 });
+  const { motionVariants, staggerConfig, isMobile } = useResponsiveAnimations();
 
   const steps = [
     {
@@ -57,13 +59,12 @@ const HowItWorks = () => {
               <motion.div
                 key={step.number}
                 className="step-item"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: index * 0.2,
-                  type: "spring",
-                  stiffness: 100
+                variants={motionVariants.fadeIn}
+                initial="hidden"
+                animate={isInView ? "visible" : "hidden"}
+                transition={{
+                  ...motionVariants.fadeIn.visible.transition,
+                  delay: index * staggerConfig.staggerChildren
                 }}
               >
                 <div className="step-card glass subtle-hover">
@@ -94,13 +95,12 @@ const HowItWorks = () => {
           <div className="steps-bottom-row">
             <motion.div
               className="step-item step-result"
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ 
-                duration: 0.8, 
-                delay: 3 * 0.2,
-                type: "spring",
-                stiffness: 100
+              variants={motionVariants.fadeIn}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+              transition={{
+                ...motionVariants.fadeIn.visible.transition,
+                delay: 3 * staggerConfig.staggerChildren
               }}
             >
               <div className="step-card glass subtle-hover">

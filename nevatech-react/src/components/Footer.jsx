@@ -57,7 +57,7 @@ const Footer = () => {
             className="footer-links"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.15, type: "spring", stiffness: 100, damping: 20 }}
             viewport={{ once: true }}
           >
             <div className="link-column">
@@ -68,12 +68,13 @@ const Footer = () => {
                     key={link}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08, type: "spring", stiffness: 150, damping: 20 }}
                     viewport={{ once: true }}
                   >
                     <motion.a 
                       href="#"
-                      whileHover={{ x: 5, color: "var(--primary-color)" }}
+                      whileHover={{ x: 3, color: "var(--primary-color)" }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     >
                       {link}
                     </motion.a>
@@ -90,13 +91,14 @@ const Footer = () => {
                     key={link.text}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08, type: "spring", stiffness: 150, damping: 20 }}
                     viewport={{ once: true }}
                   >
                     {link.link.startsWith('/') ? (
                       <Link to={link.link}>
                         <motion.div
-                          whileHover={{ x: 5, color: "var(--primary-color)" }}
+                          whileHover={{ x: 3, color: "var(--primary-color)" }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         >
                           {link.text}
                         </motion.div>
@@ -104,7 +106,8 @@ const Footer = () => {
                     ) : (
                       <motion.a 
                         href={link.link}
-                        whileHover={{ x: 5, color: "var(--primary-color)" }}
+                        whileHover={{ x: 3, color: "var(--primary-color)" }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                       >
                         {link.text}
                       </motion.a>
@@ -122,13 +125,14 @@ const Footer = () => {
                     key={link.text}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08, type: "spring", stiffness: 150, damping: 20 }}
                     viewport={{ once: true }}
                   >
                     {link.link.startsWith('/') ? (
                       <Link to={link.link}>
                         <motion.div
-                          whileHover={{ x: 5, color: "var(--primary-color)" }}
+                          whileHover={{ x: 3, color: "var(--primary-color)" }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         >
                           {link.text}
                         </motion.div>
@@ -136,7 +140,8 @@ const Footer = () => {
                     ) : (
                       <motion.a 
                         href={link.link}
-                        whileHover={{ x: 5, color: "var(--primary-color)" }}
+                        whileHover={{ x: 3, color: "var(--primary-color)" }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                       >
                         {link.text}
                       </motion.a>

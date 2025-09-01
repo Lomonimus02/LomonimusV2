@@ -1202,19 +1202,16 @@ section:nth-child(even) {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  border-radius: var(--radius-lg);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(52, 73, 102, 0.3);
+  color: var(--primary-color);
   transition: all var(--transition-fast);
 }
 
 .feature-icon:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(52, 73, 102, 0.4);
+  transform: scale(1.1);
 }
 
 .feature-text h4 {

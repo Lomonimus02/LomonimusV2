@@ -138,6 +138,27 @@
   z-index: -1;
 }
 
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+.service-card {
+  will-change: transform;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.service-card:hover {
+  transform: translateY(-5px) translateZ(0);
+  box-shadow: var(--shadow-floating);
+}
+
+.service-icon,
+.feature-tag {
+  will-change: transform;
+  transition: transform var(--transition-fast);
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.05) translateZ(0);
+}
+
 @media (max-width: 768px) {
   .services-grid {
     grid-template-columns: 1fr;

@@ -14,7 +14,7 @@ const MasterDashboard = () => {
     rating: 4.9,
     completedOrders: 247,
     earnings: 156780,
-    avatar: '👨‍🔧'
+    avatar: 'ИП'
   };
 
   const recentOrders = [
@@ -49,25 +49,29 @@ const MasterDashboard = () => {
       title: 'Заказы за месяц',
       value: '23',
       change: '+12%',
-      icon: '📋'
+      icon: '📋',
+      color: 'var(--primary-color)'
     },
     {
       title: 'Доход за месяц',
       value: '89,500₽',
       change: '+8%',
-      icon: '💰'
+      icon: '₽',
+      color: 'var(--success-color)'
     },
     {
       title: 'Средний рейтинг',
       value: '4.9',
       change: '+0.1',
-      icon: '⭐'
+      icon: '★',
+      color: 'var(--warning-color)'
     },
     {
       title: 'Время отклика',
       value: '12 мин',
       change: '-3 мин',
-      icon: '⚡'
+      icon: '⚡',
+      color: 'var(--accent-color)'
     }
   ];
 
@@ -131,10 +135,10 @@ const MasterDashboard = () => {
         <div className="container">
           <div className="nav-tabs">
             {[
-              { id: 'overview', label: 'Обзор', icon: '📊' },
+              { id: 'overview', label: 'Обзор', icon: '◉' },
               { id: 'orders', label: 'Заказы', icon: '📋' },
-              { id: 'earnings', label: 'Доходы', icon: '💰' },
-              { id: 'profile', label: 'Профиль', icon: '👤' }
+              { id: 'earnings', label: 'Доходы', icon: '₽' },
+              { id: 'profile', label: 'Профиль', icon: '◐' }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -169,7 +173,7 @@ const MasterDashboard = () => {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                   >
-                    <div className="stat-icon">{stat.icon}</div>
+                    <div className="stat-icon" style={{ color: stat.color }}>{stat.icon}</div>
                     <div className="stat-info">
                       <h3>{stat.title}</h3>
                       <div className="stat-value">{stat.value}</div>

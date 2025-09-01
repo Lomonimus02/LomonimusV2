@@ -66,23 +66,30 @@
 
 /* ===== HERO CONTAINER ===== */
 .hero-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-4);
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: var(--space-12);
+  /* Используем flexbox для лучшего контроля выравнивания */
+  display: flex;
   align-items: center;
+  gap: var(--space-12);
   position: relative;
   z-index: 1;
+}
+
+/* На десктопе делаем двухколоночную структуру */
+@media (min-width: 769px) {
+  .hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* ===== HERO CONTENT ===== */
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
   order: 1;
+  width: 100%;
+  /* Убираем все ограничения ширины для правильного выравнивания */
 }
 
 /* ===== HERO MAIN CONTENT ===== */
@@ -92,39 +99,7 @@
   gap: var(--space-4);
 }
 
-/* Mobile Company Info - Hidden on Desktop */
-.mobile-company-intro {
-  display: none;
-}
-
-.company-badge {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-4) var(--space-6);
-  border-radius: var(--radius-2xl);
-  margin-bottom: var(--space-6);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.brand-text {
-  font-size: 1.5rem;
-  font-weight: var(--font-weight-bold);
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: var(--space-1);
-}
-
-.company-tagline {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-weight: var(--font-weight-medium);
-}
+/* Убираем неиспользуемые мобильные стили */
 
 /* Desktop Hero Content */
 .desktop-hero-content {
@@ -138,21 +113,7 @@
   letter-spacing: -0.02em;
 }
 
-.mobile-title {
-  display: none;
-}
-
-.desktop-title {
-  display: block;
-}
-
-.mobile-description {
-  display: none;
-}
-
-.desktop-description {
-  display: block;
-}
+/* Убираем разделение на мобильные/десктопные версии - используем единый контент */
 
 .mobile-hero-title {
   font-size: clamp(2rem, 6vw, 2.5rem);
@@ -178,8 +139,12 @@
 /* ===== BUTTONS ===== */
 .hero-buttons {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-5);
   flex-wrap: wrap;
+  margin-top: var(--space-2);
+  /* Убираем любые отступы для правильного выравнивания */
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .btn {
@@ -187,8 +152,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
-  font-size: 1rem;
+  padding: var(--space-5) var(--space-8);
+  font-size: 1.1rem;
   font-weight: var(--font-weight-semibold);
   border: none;
   border-radius: var(--radius-2xl);
@@ -198,6 +163,7 @@
   white-space: nowrap;
   position: relative;
   overflow: hidden;
+  min-height: 56px;
 }
 
 .btn-primary {
@@ -240,9 +206,13 @@
 
 /* ===== STATS ===== */
 .hero-stats {
-  display: flex;
-  gap: var(--space-6);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  /* Убираем любые отступы, чтобы статистика была точно под кнопками */
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .stat-item {
@@ -250,11 +220,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-2xl);
-  min-width: 120px;
   position: relative;
   transition: all var(--transition-glass);
+  background: var(--glass-bg-medium);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--blur-medium);
 }
 
 .stat-icon {
@@ -264,61 +236,21 @@
 }
 
 .stat-number {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: var(--font-weight-bold);
   color: var(--primary-color);
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
   line-height: 1;
 }
 
 .stat-label {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-weight: var(--font-weight-medium);
-}
-
-/* ===== MOBILE INFO CARDS ===== */
-.mobile-info-cards {
-  display: none;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.mobile-info-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-2xl);
-  transition: all var(--transition-glass);
-  position: relative;
-}
-
-.card-icon {
-  font-size: 1.5rem;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--glass-bg);
-  border-radius: var(--radius-lg);
-  flex-shrink: 0;
-}
-
-.mobile-info-card h4 {
-  font-size: 1.1rem;
-  font-weight: var(--font-weight-semibold);
-  color: var(--text-primary);
-  margin-bottom: var(--space-1);
-}
-
-.mobile-info-card p {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
-  margin: 0;
-  line-height: 1.4;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
 }
+
+/* Убираем неиспользуемые мобильные карточки */
 
 /* ===== HERO VISUAL ===== */
 .hero-visual {
@@ -326,6 +258,7 @@
   justify-content: center;
   align-items: center;
   position: relative;
+  order: 2;
 }
 
 .phone-mockup-container {
@@ -341,6 +274,7 @@
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
+  box-shadow: var(--shadow-2xl);
 }
 
 .phone-glow {
@@ -552,62 +486,74 @@
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
+@media (min-width: 1200px) {
+  .hero-container {
+    gap: var(--space-16);
+  }
+
+  .phone-mockup {
+    width: 360px;
+    height: 720px;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-container {
-    grid-template-columns: 1fr;
-    gap: var(--space-12);
+    flex-direction: column;
+    gap: var(--space-8);
     text-align: center;
   }
-  
-  .hero-visual {
-    order: -1;
+
+  .hero-content {
+    width: 100%;
+    order: 1;
+    /* Логичный порядок для мобильных: контент сначала, потом визуал */
   }
-  
+
+  .hero-visual {
+    order: 2;
+    margin-top: var(--space-6);
+  }
+
   .phone-mockup {
     width: 280px;
     height: 560px;
   }
-  
+
   .hero-stats {
+    display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: var(--space-16) 0 var(--space-12);
+    /* Добавляем отступ сверху для учета фиксированной навигации */
+    padding: calc(var(--space-16) + 60px) 0 var(--space-10);
   }
-  
+
   .hero-container {
-    gap: var(--space-8);
+    gap: var(--space-6);
   }
-  
-  .mobile-company-intro {
-    display: block;
+
+  .hero-title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: var(--space-4);
   }
-  
-  .mobile-title {
-    display: block;
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    margin-bottom: var(--space-6);
+    line-height: 1.5;
   }
-  
-  .desktop-title {
-    display: none;
-  }
-  
-  .mobile-description {
-    display: block;
-  }
-  
-  .desktop-description {
-    display: none;
-  }
-  
-  .mobile-info-cards {
-    display: flex;
-  }
-  
+
   .hero-buttons {
     justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
   }
   
   .btn {
@@ -635,61 +581,205 @@
   }
 }
 
-@media (max-width: 480px) {
-  .hero-container {
-    padding: 0 var(--space-3);
+/* ===== OPTIMIZED ANIMATIONS ===== */
+@keyframes optimizedPulse {
+  0%, 100% {
+    transform: scale(1) translateZ(0);
+    opacity: 1;
   }
-  
+  50% {
+    transform: scale(1.05) translateZ(0);
+    opacity: 0.8;
+  }
+}
+
+@keyframes optimizedFloat {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(0);
+  }
+}
+
+@keyframes optimizedGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(52, 73, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(52, 73, 102, 0.5);
+  }
+}
+
+/* Apply optimized animations */
+.master-marker {
+  animation: optimizedPulse 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.customer-marker {
+  animation: optimizedFloat 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.route-line {
+  animation: optimizedGlow 2s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+/* ===== MOBILE ANIMATION OPTIMIZATIONS ===== */
+@media (max-width: 768px) {
+  /* Более плавные и менее интенсивные анимации для мобильных */
+  .master-marker {
+    animation: optimizedPulse 3s ease-in-out infinite;
+  }
+
+  .customer-marker {
+    animation: optimizedFloat 4s ease-in-out infinite;
+  }
+
+  .route-line {
+    animation: optimizedGlow 3s ease-in-out infinite;
+  }
+
+  /* Оптимизация переходов для мобильных */
+  .btn {
+    transition: all var(--transition-mobile);
+  }
+
+  .stat-item {
+    transition: all var(--transition-mobile);
+  }
+
+  .phone-mockup {
+    transition: transform var(--transition-mobile);
+  }
+}
+
+/* Performance optimizations */
+.hero-phone,
+.phone-mockup-hero,
+.hero-visual {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@media (max-width: 480px) {
+  .hero {
+    /* Добавляем отступ сверху для учета фиксированной навигации на маленьких экранах */
+    padding: calc(var(--space-12) + 56px) 0 var(--space-8);
+  }
+
+  .hero-container {
+    gap: var(--space-4);
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.1;
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    margin-bottom: var(--space-5);
+  }
+
   .hero-buttons {
     flex-direction: column;
     align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
   }
-  
+
   .btn {
     width: 100%;
     max-width: 280px;
   }
-  
+
   .hero-stats {
     flex-direction: column;
     align-items: center;
     gap: var(--space-3);
   }
-  
+
   .stat-item {
     width: 100%;
     max-width: 200px;
   }
-  
-  .mobile-info-card {
-    flex-direction: column;
-    text-align: center;
-    gap: var(--space-3);
-  }
-  
+
   .phone-mockup {
     width: 200px;
     height: 400px;
   }
-  
+
   .cursor-glow {
     display: none;
   }
+
+  /* Дополнительные оптимизации анимаций для маленьких экранов */
+  .master-marker,
+  .customer-marker,
+  .route-line {
+    animation-duration: 4s;
+    animation-timing-function: ease-out;
+  }
+
+  /* Убираем сложные переходы на очень маленьких экранах */
+  .btn::before {
+    display: none;
+  }
+
+  .btn-secondary svg {
+    transition: none;
+  }
 }
 
-/* ===== ACCESSIBILITY ===== */
+/* ===== ACCESSIBILITY & PERFORMANCE ===== */
 @media (prefers-reduced-motion: reduce) {
   .background-orb,
   .cursor-glow,
   .phone-glow,
   .floating,
   .floating-slow,
-  .floating-delayed {
+  .floating-delayed,
+  .master-marker,
+  .customer-marker,
+  .route-line {
     animation: none !important;
   }
-  
+
   .liquid-morph {
     animation: none !important;
+  }
+
+  /* Убираем все переходы при reduced motion */
+  * {
+    transition: none !important;
+  }
+}
+
+/* ===== LOW-END DEVICE OPTIMIZATIONS ===== */
+@media (max-width: 768px) and (max-resolution: 1.5dppx) {
+  /* Упрощенные анимации для слабых устройств */
+  .master-marker,
+  .customer-marker,
+  .route-line {
+    animation-duration: 5s;
+    animation-timing-function: linear;
+  }
+
+  /* Убираем сложные эффекты */
+  .glass,
+  .glass-strong {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Упрощенные переходы */
+  .btn,
+  .stat-item {
+    transition: opacity var(--transition-mobile);
   }
 }
 

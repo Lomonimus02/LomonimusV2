@@ -56,7 +56,7 @@ const Contact = () => {
           className="section-header"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 20 }}
         >
           <h2 className="section-title">
             Свяжитесь <span className="highlight shimmer">с нами</span>
@@ -71,12 +71,13 @@ const Contact = () => {
             className="contact-form-container"
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.15, type: "spring", stiffness: 120, damping: 20 }}
           >
             <motion.form 
               className="contact-form glass liquid-morph"
               onSubmit={handleSubmit}
-              whileHover={{ scale: 1.01, y: -2 }}
+              whileHover={{ scale: 1.005, y: -1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
             >
               <h3>Оставить заявку</h3>
               

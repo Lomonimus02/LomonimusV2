@@ -27,23 +27,64 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-5);
   border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
+  box-shadow: var(--shadow-glass-light);
   transition: all var(--transition-glass);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-.feature-icon {
-  width: 48px;
-  height: 48px;
+.app-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glass-medium);
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+}
+
+.app-feature:hover .feature-icon {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(52, 73, 102, 0.25));
+}
+
+.app-feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(52, 73, 102, 0.05) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-glass);
+  pointer-events: none;
+}
+
+.app-feature:hover::before {
+  opacity: 1;
+}
+
+.app-feature .feature-icon {
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--glass-bg);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--glass-border);
-  color: var(--primary-color);
+  background: transparent !important;
+  color: var(--primary-color) !important;
   flex-shrink: 0;
+  position: relative;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
 }
+
+
 
 .feature-text {
   flex: 1;
@@ -65,9 +106,27 @@
 }
 
 .app-download {
-  padding: var(--space-6);
+  padding: var(--space-8);
   border-radius: var(--radius-2xl);
   text-align: center;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--blur-medium);
+  -webkit-backdrop-filter: var(--blur-medium);
+  box-shadow: var(--shadow-glass-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-download::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(52, 73, 102, 0.03) 0%, rgba(180, 205, 237, 0.05) 100%);
+  pointer-events: none;
 }
 
 .download-text {
@@ -86,19 +145,25 @@
 
 .email-input {
   flex: 1;
-  padding: var(--space-3);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
   background: var(--glass-bg);
+  backdrop-filter: var(--blur-light);
+  -webkit-backdrop-filter: var(--blur-light);
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
   transition: all var(--transition-glass);
+  box-shadow: var(--shadow-glass-light);
 }
 
 .email-input:focus {
   outline: none;
   border-color: var(--primary-color);
   background: var(--glass-bg-strong);
+  box-shadow: var(--shadow-glass-medium);
+  transform: translateY(-1px);
 }
 
 .email-input::placeholder {
@@ -219,7 +284,7 @@
 /* ===== HOVER EFFECTS ===== */
 .app-feature:hover .feature-icon {
   transform: scale(1.1);
-  background: var(--glass-bg-strong);
+  background: transparent !important;
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
@@ -277,15 +342,61 @@
   .phone-svg {
     max-width: 280px;
   }
-  
+
   .app-feature {
     flex-direction: column;
     text-align: center;
-    padding: var(--space-3);
+    padding: var(--space-4);
+    gap: var(--space-4);
   }
-  
+
   .feature-icon {
     align-self: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  .notify-form {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .email-input {
+    padding: var(--space-3);
+    font-size: 0.95rem;
+  }
+
+  .app-download {
+    padding: var(--space-6);
+  }
+
+  .download-text {
+    font-size: 1rem;
+  }
+}
+
+/* Дополнительные улучшения для мобильных */
+@media (max-width: 768px) {
+  .app-feature:hover {
+    transform: none;
+  }
+
+  .app-feature:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+
+
+
+  /* Оптимизация для touch устройств */
+  .app-feature {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .email-input {
+    -webkit-appearance: none;
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -303,11 +414,11 @@
   .app-download {
     background: rgba(15, 23, 42, 0.2);
   }
-  
-  .feature-icon {
-    background: rgba(15, 23, 42, 0.5);
+
+  .app-feature .feature-icon {
+    background: transparent !important;
   }
-  
+
   .email-input {
     background: rgba(15, 23, 42, 0.3);
   }

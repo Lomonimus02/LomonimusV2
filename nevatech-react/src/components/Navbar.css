@@ -336,30 +336,45 @@
   .desktop-menu {
     display: none;
   }
-  
+
   .mobile-menu-button {
     display: flex;
   }
-  
+
   .navbar {
     padding: var(--space-3) var(--space-4);
   }
-  
+
   .navbar-container {
     gap: var(--space-4);
   }
-  
+
   .logo-text {
     font-size: 1.25rem;
   }
-  
+
   .logo-icon {
     width: 36px;
     height: 36px;
   }
-  
+
   .logo-symbol {
     font-size: 18px;
+  }
+
+  /* Оптимизация анимаций для мобильных */
+  .mobile-nav-link {
+    transition: all var(--transition-fast);
+  }
+
+  .mobile-nav-link:active {
+    transform: scale(0.98);
+    background: var(--glass-bg-strong);
+  }
+
+  .mobile-menu {
+    transform: translateZ(0);
+    will-change: transform, opacity, height;
   }
 }
 
@@ -367,22 +382,43 @@
   .navbar {
     padding: var(--space-2) var(--space-3);
   }
-  
+
   .mobile-menu {
     left: var(--space-3);
     right: var(--space-3);
   }
-  
+
   .logo-text {
     font-size: 1.1rem;
   }
-  
+
   .logo-icon {
     width: 32px;
     height: 32px;
   }
-  
+
   .logo-symbol {
     font-size: 16px;
+  }
+
+  /* Дополнительная оптимизация для маленьких экранов */
+  .mobile-nav-link {
+    font-size: 0.95rem;
+    padding: var(--space-3);
+  }
+
+  .mobile-dropdown-link {
+    font-size: 0.9rem;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* Уменьшение анимаций на очень маленьких экранах */
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hamburger-line {
+    width: 18px;
   }
 }

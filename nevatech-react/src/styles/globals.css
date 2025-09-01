@@ -1,5 +1,6 @@
 /* ===== VISIONOS DESIGN SYSTEM ===== */
 @import './icons.css';
+@import './mobile-animations.css';
 :root {
   /* Original Color Palette - Preserved */
   --primary-color: #344966;
@@ -98,12 +99,14 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  --transition-glass: 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Optimized Transitions for Performance */
+  --transition-fast: 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-normal: 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-glass: 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: 180ms ease-out;
+  --transition-mobile: 100ms ease-out;
 
   /* Z-index */
   --z-base: 0;
@@ -271,13 +274,15 @@ a:hover {
   color: var(--primary-dark);
 }
 
-/* ===== GLASS MORPHISM UTILITIES ===== */
+/* ===== OPTIMIZED GLASS MORPHISM UTILITIES ===== */
 .glass {
   background: var(--glass-bg);
   backdrop-filter: var(--blur-medium);
   -webkit-backdrop-filter: var(--blur-medium);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass-light);
+  will-change: transform, opacity;
+  transform: translateZ(0); /* Hardware acceleration */
 }
 
 .glass-strong {
@@ -296,14 +301,15 @@ a:hover {
   box-shadow: var(--shadow-glass-strong);
 }
 
-/* ===== SUBTLE HOVER EFFECTS ===== */
+/* ===== OPTIMIZED HOVER EFFECTS ===== */
 .subtle-hover {
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  will-change: transform;
 }
 
 .subtle-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glass);
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: var(--shadow-glass-medium);
 }
 
 
@@ -422,4 +428,117 @@ a:hover {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-color);
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hardware acceleration for common animated elements */
+.animate-on-scroll,
+.glass,
+.subtle-hover,
+.btn,
+.nav-link,
+.card {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Optimize animations for 60fps */
+@keyframes optimizedFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes optimizedSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== MOBILE OPTIMIZATIONS ===== */
+@media (max-width: 768px) {
+  /* Smoother transitions on mobile */
+  * {
+    transition-duration: var(--transition-normal) !important;
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+
+  /* Reduce complex animations on mobile */
+  .glass::before,
+  .glass::after {
+    animation: none;
+  }
+
+  /* Optimize touch interactions */
+  .btn,
+  .nav-link,
+  .mobile-nav-link {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Reduce blur effects on mobile for better performance */
+  .glass {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  .glass-strong {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Maintain smooth transitions on small screens */
+  * {
+    transition-duration: var(--transition-fast) !important;
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+
+  /* Minimal blur on very small screens */
+  .glass,
+  .glass-strong {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  /* Reduce complex shadows */
+  .shadow-glass-strong,
+  .shadow-floating {
+    box-shadow: var(--shadow-glass-light);
+  }
 }

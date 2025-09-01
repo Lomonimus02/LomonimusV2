@@ -8,24 +8,28 @@ const AboutPage = () => {
 
   const values = [
     {
-      icon: '🎯',
+      icon: '●',
       title: 'Качество',
-      description: 'Мы работаем только с проверенными мастерами и гарантируем высокое качество всех услуг'
+      description: 'Мы работаем только с проверенными мастерами и гарантируем высокое качество всех услуг',
+      color: 'var(--primary-color)'
     },
     {
       icon: '⚡',
       title: 'Скорость',
-      description: 'Быстрый отклик на заявки и оперативное выполнение ремонтных работ'
+      description: 'Быстрый отклик на заявки и оперативное выполнение ремонтных работ',
+      color: 'var(--warning-color)'
     },
     {
-      icon: '🤝',
+      icon: '◆',
       title: 'Надежность',
-      description: 'Прозрачные условия работы, честные цены и гарантия на все виды услуг'
+      description: 'Прозрачные условия работы, честные цены и гарантия на все виды услуг',
+      color: 'var(--success-color)'
     },
     {
-      icon: '💡',
+      icon: '◇',
       title: 'Инновации',
-      description: 'Современные технологии для удобства клиентов и эффективности мастеров'
+      description: 'Современные технологии для удобства клиентов и эффективности мастеров',
+      color: 'var(--accent-color)'
     }
   ];
 
@@ -41,19 +45,22 @@ const AboutPage = () => {
       name: 'Алексей Петров',
       position: 'Основатель и CEO',
       description: 'Опыт в IT и сфере услуг более 10 лет',
-      avatar: '👨‍💼'
+      avatar: 'АП',
+      color: 'var(--primary-color)'
     },
     {
       name: 'Мария Иванова',
       position: 'Директор по развитию',
       description: 'Эксперт в области клиентского сервиса',
-      avatar: '👩‍💼'
+      avatar: 'МИ',
+      color: 'var(--secondary-color)'
     },
     {
       name: 'Дмитрий Сидоров',
       position: 'Технический директор',
       description: 'Разработчик мобильных приложений',
-      avatar: '👨‍💻'
+      avatar: 'ДС',
+      color: 'var(--accent-color)'
     }
   ];
 
@@ -145,7 +152,7 @@ const AboutPage = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
               >
-                <div className="value-icon">{value.icon}</div>
+                <div className="value-icon" style={{ color: value.color }}>{value.icon}</div>
                 <h3 className="value-title">{value.title}</h3>
                 <p className="value-description">{value.description}</p>
               </motion.div>
@@ -206,7 +213,7 @@ const AboutPage = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: 2 + index * 0.1 }}
               >
-                <div className="member-avatar">{member.avatar}</div>
+                <div className="member-avatar" style={{ backgroundColor: member.color, color: 'white' }}>{member.avatar}</div>
                 <h3 className="member-name">{member.name}</h3>
                 <p className="member-position">{member.position}</p>
                 <p className="member-description">{member.description}</p>

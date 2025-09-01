@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -8,6 +8,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,22 +20,43 @@ const Navbar = () => {
   }, []);
 
   const scrollToSection = (sectionId) => {
+    // Закрываем мобильное меню сразу для лучшего UX
+    setIsMobileMenuOpen(false);
+
+    const performScroll = () => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const navbarHeight = 80;
+        const targetPosition = element.offsetTop - navbarHeight;
+
+        // Используем более надежный метод скроллинга
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest'
+        });
+
+        // Fallback для старых браузеров
+        setTimeout(() => {
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }, 50);
+      } else {
+        console.warn(`Element with id "${sectionId}" not found`);
+      }
+    };
+
     // Если мы не на главной странице, сначала переходим на неё
     if (location.pathname !== '/') {
-      window.location.href = `/#${sectionId}`;
-      return;
+      navigate('/');
+      // Увеличиваем задержку для надежности
+      setTimeout(performScroll, 300);
+    } else {
+      // Если уже на главной странице, скроллим сразу
+      performScroll();
     }
-    
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const navbarHeight = 80;
-      const targetPosition = element.offsetTop - navbarHeight;
-      window.scrollTo({
-        top: targetPosition,
-        behavior: 'smooth'
-      });
-    }
-    setIsMobileMenuOpen(false);
   };
 
   const navItems = [
@@ -73,11 +95,16 @@ const Navbar = () => {
               key={item.id}
               className="nav-link"
               onClick={() => scrollToSection(item.id)}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, y: -20 }}
+              whileHover={{ scale: 1.01, y: -1 }}
+              whileTap={{ scale: 0.99 }}
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 + 0.3 }}
+              transition={{
+                delay: index * 0.08 + 0.2,
+                type: "spring",
+                stiffness: 300,
+                damping: 30
+              }}
             >
               <span className="nav-link-text">{item.label}</span>
               <div className="nav-link-ripple" />
@@ -92,11 +119,16 @@ const Navbar = () => {
           >
             <motion.button
               className="nav-link dropdown-trigger"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, y: -20 }}
+              whileHover={{ scale: 1.01, y: -1 }}
+              whileTap={{ scale: 0.99 }}
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: navItems.length * 0.1 + 0.3 }}
+              transition={{
+                delay: navItems.length * 0.08 + 0.2,
+                type: "spring",
+                stiffness: 300,
+                damping: 30
+              }}
             >
               <span className="nav-link-text">Для мастеров</span>
               <motion.span 
@@ -147,11 +179,16 @@ const Navbar = () => {
         <motion.button
           className={`mobile-menu-button ${isMobileMenuOpen ? 'active' : ''}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          initial={{ opacity: 0, scale: 0 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{
+            delay: 0.3,
+            type: "spring",
+            stiffness: 400,
+            damping: 25
+          }}
         >
           <span className="hamburger-line" />
           <span className="hamburger-line" />
@@ -164,10 +201,15 @@ const Navbar = () => {
         {isMobileMenuOpen && (
           <motion.div
             className="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, height: 0, y: -20 }}
+            animate={{ opacity: 1, height: 'auto', y: 0 }}
+            exit={{ opacity: 0, height: 0, y: -20 }}
+            transition={{
+              duration: 0.25,
+              type: "spring",
+              stiffness: 300,
+              damping: 30
+            }}
           >
             <div className="mobile-menu-content">
               {navItems.map((item, index) => (
@@ -175,11 +217,16 @@ const Navbar = () => {
                   key={item.id}
                   className="mobile-nav-link"
                   onClick={() => scrollToSection(item.id)}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ x: 10, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ x: 3, scale: 1.005 }}
+                  whileTap={{ scale: 0.995 }}
+                  transition={{
+                    delay: index * 0.06,
+                    type: "spring",
+                    stiffness: 400,
+                    damping: 25
+                  }}
                 >
                   {item.label}
                 </motion.button>
@@ -195,11 +242,16 @@ const Navbar = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <motion.div
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -15 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: (navItems.length + index) * 0.1 }}
-                        whileHover={{ x: 15, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                        whileHover={{ x: 5, scale: 1.005 }}
+                        whileTap={{ scale: 0.995 }}
+                        transition={{
+                          delay: (navItems.length + index) * 0.06,
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 25
+                        }}
                       >
                         {item.label}
                       </motion.div>

@@ -62,8 +62,10 @@ const Benefits = () => {
       opacity: 1,
       x: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut"
+        duration: 0.5,
+        type: "spring",
+        stiffness: 150,
+        damping: 20
       }
     }
   };
@@ -74,8 +76,10 @@ const Benefits = () => {
       opacity: 1,
       x: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut"
+        duration: 0.5,
+        type: "spring",
+        stiffness: 150,
+        damping: 20
       }
     }
   };
@@ -87,7 +91,7 @@ const Benefits = () => {
           className="section-header"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6, type: "spring", stiffness: 100, damping: 20 }}
         >
           <h2 className="section-title">
             Почему выбирают <span className="highlight shimmer">НеваТех</span>

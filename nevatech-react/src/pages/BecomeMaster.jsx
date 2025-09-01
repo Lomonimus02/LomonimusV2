@@ -18,34 +18,40 @@ const BecomeMaster = () => {
 
   const benefits = [
     {
-      icon: '💰',
+      icon: '₽',
       title: 'Высокий доход',
-      description: 'До 200,000₽ в месяц от выполнения заказов'
+      description: 'До 200,000₽ в месяц от выполнения заказов',
+      color: 'var(--success-color)'
     },
     {
-      icon: '⏰',
+      icon: '⏱',
       title: 'Гибкий график',
-      description: 'Работайте когда удобно, выбирайте заказы сами'
+      description: 'Работайте когда удобно, выбирайте заказы сами',
+      color: 'var(--primary-color)'
     },
     {
-      icon: '🛠️',
+      icon: '🔧',
       title: 'Поддержка 24/7',
-      description: 'Техническая поддержка и помощь в сложных ситуациях'
+      description: 'Техническая поддержка и помощь в сложных ситуациях',
+      color: 'var(--secondary-color)'
     },
     {
-      icon: '📱',
+      icon: '📋',
       title: 'Удобное приложение',
-      description: 'Все заказы, навигация и общение в одном приложении'
+      description: 'Все заказы, навигация и общение в одном приложении',
+      color: 'var(--accent-color)'
     },
     {
-      icon: '🎯',
+      icon: '●',
       title: 'Постоянные заказы',
-      description: 'Стабильный поток клиентов без поиска работы'
+      description: 'Стабильный поток клиентов без поиска работы',
+      color: 'var(--primary-dark)'
     },
     {
-      icon: '🏆',
+      icon: '★',
       title: 'Рейтинговая система',
-      description: 'Повышайте рейтинг и получайте больше заказов'
+      description: 'Повышайте рейтинг и получайте больше заказов',
+      color: 'var(--warning-color)'
     }
   ];
 
@@ -153,7 +159,7 @@ const BecomeMaster = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
               >
-                <div className="benefit-icon">{benefit.icon}</div>
+                <div className="benefit-icon" style={{ color: benefit.color }}>{benefit.icon}</div>
                 <h3 className="benefit-title">{benefit.title}</h3>
                 <p className="benefit-description">{benefit.description}</p>
               </motion.div>

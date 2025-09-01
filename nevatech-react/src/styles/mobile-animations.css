@@ -1,0 +1,262 @@
+/* ===== MOBILE-SPECIFIC ANIMATIONS ===== */
+
+/* Touch-friendly hover states */
+@media (hover: none) and (pointer: coarse) {
+  .btn:hover,
+  .nav-link:hover,
+  .card:hover {
+    transform: none;
+  }
+  
+  .btn:active,
+  .nav-link:active,
+  .card:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Optimized animations for mobile devices */
+@media (max-width: 768px) {
+  /* Smoother, more natural transitions */
+  .step-card,
+  .service-card,
+  .benefit-card {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                background-color 0.3s ease;
+  }
+  
+  .step-card:active,
+  .service-card:active,
+  .benefit-card:active {
+    transform: scale(0.98);
+  }
+  
+  /* Simplified glass effects */
+  .glass {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  
+  .glass-strong {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  
+  /* Remove complex background animations */
+  body::before,
+  body::after {
+    animation: none;
+  }
+  
+  /* Optimize scroll animations */
+  .animate-on-scroll {
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .animate-on-scroll.animate {
+    transform: translateY(0);
+  }
+  
+  /* Mobile-specific keyframes */
+  @keyframes mobileSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes mobileFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes mobileSlideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes mobileSlideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  /* Apply mobile animations */
+  .mobile-animate-slide {
+    animation: mobileSlideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .mobile-animate-fade {
+    animation: mobileFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .mobile-animate-slide-left {
+    animation: mobileSlideInLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .mobile-animate-slide-right {
+    animation: mobileSlideInRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+/* Very small screens - minimal animations */
+@media (max-width: 480px) {
+  /* Disable most animations on very small screens */
+  .hero-stats .stat-item,
+  .mobile-info-cards .mobile-info-card {
+    animation: none;
+    transition: none;
+  }
+  
+  /* Only essential animations */
+  .mobile-menu {
+    transition: opacity 0.2s ease, height 0.2s ease;
+  }
+  
+  .mobile-nav-link {
+    transition: background-color 0.15s ease;
+  }
+  
+  /* Minimal glass effects */
+  .glass,
+  .glass-strong {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  
+  /* Remove shadows for better performance */
+  .shadow-glass-medium,
+  .shadow-glass-strong,
+  .shadow-floating {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* High refresh rate displays optimization */
+@media (min-resolution: 120dpi) {
+  .animate-on-scroll,
+  .glass,
+  .btn,
+  .nav-link {
+    will-change: transform, opacity;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-animate-slide,
+  .mobile-animate-fade,
+  .animate-on-scroll {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .mobile-menu {
+    transition: none !important;
+  }
+}
+
+/* Dark mode optimizations for mobile */
+@media (prefers-color-scheme: dark) and (max-width: 768px) {
+  .glass {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-strong {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Performance optimizations for low-end devices */
+@supports not (backdrop-filter: blur(10px)) {
+  .glass,
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Touch-specific improvements */
+@media (pointer: coarse) {
+  /* Larger touch targets */
+  .btn,
+  .nav-link,
+  .mobile-nav-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Remove hover states that don't work on touch */
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none;
+  }
+  
+  /* Add touch feedback */
+  .btn:active,
+  .nav-link:active,
+  .mobile-nav-link:active {
+    background: rgba(52, 73, 102, 0.1);
+    transform: scale(0.98);
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: 70vh;
+  }
+  
+  .mobile-menu {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  
+  /* Reduce vertical spacing */
+  .section {
+    padding: var(--space-8) 0;
+  }
+}
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .glass {
+    -webkit-backdrop-filter: blur(5px);
+  }
+  
+  .mobile-menu {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Fix iOS viewport issues */
+  .hero {
+    min-height: -webkit-fill-available;
+  }
+}
